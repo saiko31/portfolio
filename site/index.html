@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexander San Agustin Melendez | Systems, Cloud & Software Engineer</title>
+  <meta name="description" content="Portfolio of Alexander San Agustin Melendez — Systems, Networking, Cloud Infrastructure, and Software Engineering." />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--green);
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .links a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .project-link {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-list {
+      margin-left: 1.2rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.92rem;
+      color: #c9d1d9;
+    }
+
+    .project-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: rgba(110, 118, 129, 0.2);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* Architecture Diagram Box */
+    .arch-box {
+      background: #090c10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: #c9d1d9;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+
+    .skill-group h3 {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-group p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span>Available for New Grad Roles (May 2027)</span>
+      </div>
+      <h1>Alexander San Agustin Melendez</h1>
+      <p class="subtitle">Systems, Network &amp; Cloud Infrastructure Engineer | B.S. Computer Science</p>
+      <div class="meta-bar">
+        <span>📍 Marietta, GA (Open to Relocation)</span>
+        <span>🇺🇸 U.S. Citizen</span>
+        <span>🎓 Kennesaw State University (GPA: 3.42)</span>
+      </div>
+      <div class="links">
+        <a href="https://github.com/saiko31" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/alexander-san-agustin-melendez-86a875347/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:99za000@pm.me">99za000@pm.me</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>// Featured Engineering Projects</h2>
+
+      <article class="project-card">
+        <div class="project-header">
+          <h3 class="project-title">Sentinel — Linux &amp; Network Observability Prototype</h3>
+          <a class="project-link" href="https://github.com/c4jd/Sentinel" target="_blank" rel="noopener">github.com/c4jd/Sentinel ↗</a>
+        </div>
+        <p class="project-desc">
+          Lightweight agent-server telemetry engine designed to surface kernel-level socket exhaustion and Layer 7 latency anomalies before service degradation.
+        </p>
+        <ul class="project-list">
+          <li>Parses Linux kernel socket tables (<code>/proc/net/tcp</code>) to detect <code>CLOSE_WAIT</code> leaks and connection saturation alongside active HTTP health probes.</li>
+          <li>Implements an Exponentially Weighted Moving Average (EWMA) anomaly detector backed by FastAPI, SQLite persistence, and automated Discord webhook alerts.</li>
+          <li>Includes a fault-injection chaos simulator and automated test suite validating incident state transitions and heartbeat watchdogs.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Linux /proc</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Fault Injection</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-header">
+          <h3 class="project-title">Remote HomeLab — Self-Hosted Cloud &amp; Zero-Trust Infrastructure</h3>
+          <a class="project-link" href="https://github.com/saiko31/homelab-configuration" target="_blank" rel="noopener">github.com/saiko31/homelab-configuration ↗</a>
+        </div>
+        <p class="project-desc">
+          Declarative bare-metal and containerized home infrastructure engineered for service isolation, encrypted remote access, and automated recovery.
+        </p>
+        <ul class="project-list">
+          <li>Provisions isolated Linux container environments using Docker and Infrastructure-as-Code (HCL) for reproducible deployments.</li>
+          <li>Enforces zero-trust remote administration and encrypted inter-node routing via private WireGuard/Tailscale tunnels with zero public port exposure.</li>
+          <li>Automates service health checks, log rotation, and container recovery workflows via Bash and Python daemons.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Terraform (HCL)</span>
+          <span class="tag">WireGuard VPN</span>
+          <span class="tag">Zero-Trust</span>
+          <span class="tag">Bash</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-header">
+          <h3 class="project-title">Trueqer — Peer-to-Peer Skill Exchange Platform</h3>
+          <a class="project-link" href="https://github.com/Mosquito-Soft/trueqer" target="_blank" rel="noopener">github.com/Mosquito-Soft/trueqer ↗</a>
+        </div>
+        <p class="project-desc">
+          Contract-first full-stack platform built inside a unified monorepo enforcing strict separation of concerns between client and backend state.
+        </p>
+        <ul class="project-list">
+          <li>Enforces a "Dumb Client" architecture across a Flutter mobile frontend, serverless TypeScript API gateway, and normalized MySQL 8.0 database.</li>
+          <li>Implements OpenAPI 3.0.3 contracts, finite state machines, ACID-compliant transactions, Uber H3 geospatial indexing, and GDPR cascade deletion scripts.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MySQL 8.0</span>
+          <span class="tag">OpenAPI 3.0</span>
+          <span class="tag">Flutter</span>
+          <span class="tag">Uber H3</span>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>// HomeLab &amp; Telemetry Topology</h2>
+      <div class="arch-box">
+[Remote Client / Mobile] ──(Encrypted WireGuard / Zero-Trust Tunnel)──► [HomeLab Gateway]
+                                                                               │
+       ┌───────────────────────────────────────────────────────────────────────┤
+       ▼                                                                       ▼
+[Isolated Docker Bridge Networks]                                  [Sentinel Observability Agent]
+  ├── Internal Microservices                                         ├── Parses /proc/net/tcp
+  ├── Automated Health Watchdogs (Bash/Python)                       ├── EWMA Latency Engine (FastAPI)
+  └── Declarative Provisioning (Terraform / HCL)                     └── Alerting (Webhooks)
+      </div>
+    </section>
+
+    <section>
+      <h2>// Technical Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Networking &amp; Systems</h3>
+          <p>Linux (/proc, systemd), TCP/IP, DNS, DHCP, Subnetting, VLANs, Firewalls, WireGuard/Tailscale VPN, SSH, Packet Analysis</p>
+        </div>
+        <div class="skill-group">
+          <h3>Cloud, DevOps &amp; IaC</h3>
+          <p>Docker, Terraform (HCL), AWS (VPC, EC2, IAM), Git, CI/CD, System Observability, Zero-Trust Architecture</p>
+        </div>
+        <div class="skill-group">
+          <h3>Languages &amp; Data</h3>
+          <p>Python, Bash, SQL, TypeScript, JavaScript, Java, FastAPI, Node.js, OpenAPI 3.0, MySQL, SQLite</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Alexander San Agustin Melendez</span>
+      <span>Built with semantic HTML/CSS &bull; <a href="mailto:99za000@pm.me">Contact</a></span>
+    </footer>
+  </div>
+</body>
+</html>
