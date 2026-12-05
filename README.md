@@ -1,6 +1,7 @@
 # Portfolio Web (`portfolio-web`)
 
 Static HTML/CSS portfolio hosted with Nginx inside Docker on Proxmox LXC `106` (`192.168.10.106:80`).
+ (For more information, see the Homelab configuration repository: https://github.com/saiko31/homelab-configuration)
 
 ## Local Architecture
 - `site/index.html` — Static portfolio page
