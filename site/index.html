@@ -45,6 +45,15 @@
       margin-bottom: 2.5rem;
     }
 
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -56,7 +65,26 @@
       border: 1px solid rgba(63, 185, 80, 0.3);
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+    }
+
+    .retro-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .retro-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .retro-banner {
+      display: none;
     }
 
     .dot {
@@ -166,15 +194,25 @@
       margin-bottom: 1rem;
     }
 
-    .project-list {
+    .project-list,
+    .about-list {
       margin-left: 1.2rem;
       margin-bottom: 1.1rem;
       font-size: 0.92rem;
       color: #c9d1d9;
     }
 
-    .project-list li {
+    .about-list {
+      margin-bottom: 0;
+    }
+
+    .project-list li,
+    .about-list li {
       margin-bottom: 0.4rem;
+    }
+
+    .about-list li:last-child {
+      margin-bottom: 0;
     }
 
     code {
@@ -199,19 +237,6 @@
       border: 1px solid rgba(88, 166, 255, 0.25);
       padding: 0.2rem 0.55rem;
       border-radius: 4px;
-    }
-
-    /* Architecture Diagram Box */
-    .arch-box {
-      background: #090c10;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: #c9d1d9;
-      overflow-x: auto;
-      line-height: 1.5;
     }
 
     /* Skills Grid */
@@ -257,14 +282,109 @@
       color: var(--accent);
       text-decoration: none;
     }
+
+    /* 2000s Retro Mode (centered island + outer 2000s background border) */
+    body.retro {
+      background-color: #000033;
+      background-image: url("assets/863406810_18115015514175546_3811282135632085895_n.jpeg");
+      background-repeat: repeat;
+      background-size: 280px auto;
+      padding: 2rem 1rem;
+      font-family: Verdana, "Comic Sans MS", sans-serif;
+      color: #ffffff;
+    }
+
+    body.retro .container {
+      background-color: #000033;
+      border: 3px outset #8080ff;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.85);
+    }
+
+    body.retro .retro-banner {
+      display: block;
+      background: #ffff00;
+      color: #000000;
+      border: 3px ridge #ff00ff;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    body.retro header,
+    body.retro footer {
+      border-color: #00ffff;
+    }
+
+    body.retro h1 {
+      color: #ffff00;
+      text-shadow: 2px 2px #ff00ff;
+    }
+
+    body.retro h2 {
+      color: #00ff00;
+    }
+
+    body.retro .project-card,
+    body.retro .skill-group {
+      background: #000066;
+      border: 3px outset #8080ff;
+      border-radius: 0;
+    }
+
+    body.retro .links a,
+    body.retro .retro-btn {
+      background: #c0c0c0;
+      color: #000000;
+      border: 2px outset #ffffff;
+      border-radius: 0;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+    }
+
+    body.retro .links a:hover,
+    body.retro .retro-btn:hover {
+      border-style: inset;
+      color: #000080;
+    }
+
+    body.retro .project-link,
+    body.retro footer a {
+      color: #00ffff;
+      text-decoration: underline;
+    }
+
+    body.retro .tag {
+      background: #000000;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      border-radius: 0;
+    }
+
+    body.retro .status-badge {
+      background: #000000;
+      color: #00ff00;
+      border: 2px ridge #00ff00;
+      border-radius: 0;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="status-badge">
-        <span class="dot"></span>
-        <span>Available for New Grad Roles (May 2027)</span>
+      <div class="retro-banner">
+        ★ WELCOME TO MY HOMEPAGE ★ BEST VIEWED IN 1024x768 ★ BUILT WITH PLAIN HTML/CSS/JS ★
+      </div>
+      <div class="header-top">
+        <div class="status-badge">
+          <span class="dot"></span>
+          <span>Available for New Grad Roles (May 2027)</span>
+        </div>
+        <button id="retro-toggle" class="retro-btn" type="button" aria-pressed="false">
+          CLICK ME!
+        </button>
       </div>
       <h1>Alexander San Agustin Melendez</h1>
       <p class="subtitle">Systems, Network &amp; Cloud Infrastructure Engineer | B.S. Computer Science</p>
@@ -277,6 +397,7 @@
         <a href="https://github.com/saiko31" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/alexander-san-agustin-melendez-86a875347/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:99za000@pm.me">99za000@pm.me</a>
+        <a href="docs/Alexander_San_Agustin_Melendez___Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
       </div>
     </header>
 
@@ -353,16 +474,14 @@
     </section>
 
     <section>
-      <h2>// HomeLab &amp; Telemetry Topology</h2>
-      <div class="arch-box">
-[Remote Client / Mobile] ──(Encrypted WireGuard / Zero-Trust Tunnel)──► [HomeLab Gateway]
-                                                                               │
-       ┌───────────────────────────────────────────────────────────────────────┤
-       ▼                                                                       ▼
-[Isolated Docker Bridge Networks]                                  [Sentinel Observability Agent]
-  ├── Internal Microservices                                         ├── Parses /proc/net/tcp
-  ├── Automated Health Watchdogs (Bash/Python)                       ├── EWMA Latency Engine (FastAPI)
-  └── Declarative Provisioning (Terraform / HCL)                     └── Alerting (Webhooks)
+      <h2>// About Me</h2>
+      <div class="project-card">
+        <ul class="about-list">
+          <li>I first got into tech at 7 years old while trying to set up a Minecraft server. I didn't succeed...</li>
+          <li>Born in Atlanta and raised in Mexico — native Spanish speaker and fluent in English.</li>
+          <li>My weaknesses: good food and Cruz Azul.</li>
+          <li>I recently realized I really enjoy spotting neighborhood cats on the street.</li>
+        </ul>
       </div>
     </section>
 
@@ -389,5 +508,58 @@
       <span>Built with semantic HTML/CSS &bull; <a href="mailto:99za000@pm.me">Contact</a></span>
     </footer>
   </div>
+
+  <script>
+    const retroBtn = document.getElementById('retro-toggle');
+    const retroBackgrounds = [
+      'assets/863406810_18115015514175546_3811282135632085895_n.jpeg',
+      'assets/asadal.jpg',
+      'assets/d5db4e593b3d59d95d2936d8cb9cfb08.jpg',
+      'assets/download.jpg',
+      'assets/images (1).jpg',
+      'assets/images.jpg',
+      'assets/link_volvagia (00294).png',
+      'assets/please-hire-me-heavy-tf2.gif',
+      'assets/thumb-1920-995234.jpg',
+    ];
+
+    function pickRandomBackground(currentBg) {
+      if (retroBackgrounds.length === 0) return '';
+      if (retroBackgrounds.length === 1) return retroBackgrounds[0];
+      const choices = retroBackgrounds.filter((bg) => bg !== currentBg);
+      const randomIndex = Math.floor(Math.random() * choices.length);
+      return choices[randomIndex];
+    }
+
+    function setRetroMode(enabled, bgPath) {
+      document.body.classList.toggle('retro', enabled);
+      retroBtn.textContent = enabled ? '2000s Mode: ON' : 'CLICK ME!';
+      retroBtn.setAttribute('aria-pressed', String(enabled));
+      localStorage.setItem('retroMode', enabled ? 'on' : 'off');
+
+      if (enabled && bgPath) {
+        document.body.style.backgroundImage = `url("${encodeURI(bgPath)}")`;
+        localStorage.setItem('retroBg', bgPath);
+      } else {
+        document.body.style.backgroundImage = '';
+      }
+    }
+
+    const savedMode = localStorage.getItem('retroMode') === 'on';
+    const savedBg = localStorage.getItem('retroBg');
+    const initialBg = retroBackgrounds.includes(savedBg)
+      ? savedBg
+      : pickRandomBackground();
+
+    setRetroMode(savedMode, initialBg);
+
+    retroBtn.addEventListener('click', () => {
+      const nextEnabled = !document.body.classList.contains('retro');
+      const nextBg = nextEnabled
+        ? pickRandomBackground(localStorage.getItem('retroBg'))
+        : null;
+      setRetroMode(nextEnabled, nextBg);
+    });
+  </script>
 </body>
 </html>
