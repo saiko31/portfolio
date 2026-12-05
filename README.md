@@ -2,7 +2,7 @@
 
 Live site: [asanagus.me](https://asanagus.me)
 
-Static HTML/CSS portfolio hosted with Nginx inside Docker on Proxmox LXC `106` (`192.168.10.106:80`).  
+Static HTML/CSS portfolio hosted with Nginx inside Docker on Proxmox LXC `106` (`192.168.10.55:80`).  
 For infrastructure setup details, see the [Homelab configuration repository](https://github.com/saiko31/homelab-configuration).
 
 ## CI/CD & Automated Deployment
