@@ -148,11 +148,13 @@ def fetch_latest_activity(base_url: str, api_key: str, user_id: str) -> dict | N
 
 
 def atomic_write_bytes(dest: Path, content: bytes) -> None:
-    """Write bytes atomically via temp file in the target directory."""
+    """Write bytes atomically via temp file with world-readable (0644) permissions for Nginx."""
     dest.parent.mkdir(parents=True, exist_ok=True)
+    os.chmod(dest.parent, 0o755)
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
         tmp.write(content)
         tmp_path = Path(tmp.name)
+    os.chmod(tmp_path, 0o644)
     os.replace(tmp_path, dest)
 
 
