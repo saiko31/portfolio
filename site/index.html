@@ -239,6 +239,90 @@
       border-radius: 4px;
     }
 
+    /* Jellyfin Activity Card */
+    .jellyfin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .jellyfin-card[hidden] {
+      display: none;
+    }
+
+    .jellyfin-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .jellyfin-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+    }
+
+    .jellyfin-status.live {
+      color: var(--green);
+    }
+
+    .jellyfin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--muted);
+    }
+
+    .jellyfin-status.live .jellyfin-dot {
+      background-color: var(--green);
+    }
+
+    .jellyfin-body {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .jellyfin-poster {
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .jellyfin-info {
+      min-width: 0;
+    }
+
+    .jellyfin-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .jellyfin-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     /* Skills Grid */
     .skills-grid {
       display: grid;
@@ -328,10 +412,37 @@
     }
 
     body.retro .project-card,
-    body.retro .skill-group {
+    body.retro .skill-group,
+    body.retro .jellyfin-card {
       background: #000066;
       border: 3px outset #8080ff;
       border-radius: 0;
+    }
+
+    body.retro .jellyfin-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: #ffffff;
+      border-bottom: 2px solid #8080ff;
+    }
+
+    body.retro .jellyfin-status,
+    body.retro .jellyfin-status.live {
+      color: #00ff00;
+    }
+
+    body.retro .jellyfin-dot {
+      background-color: #00ff00;
+    }
+
+    body.retro .jellyfin-poster {
+      border: 2px inset #ffffff;
+      border-radius: 0;
+      background: #000000;
+      color: #00ff00;
+    }
+
+    body.retro .jellyfin-title {
+      color: #00ffff;
     }
 
     body.retro .links a,
@@ -483,6 +594,23 @@
           <li>I recently realized I really enjoy spotting neighborhood cats on the street.</li>
         </ul>
       </div>
+
+      <div id="jellyfin-card" class="jellyfin-card" aria-live="polite" hidden>
+        <div class="jellyfin-titlebar">
+          <span id="jellyfin-label">// HomeLab · Jellyfin</span>
+          <span id="jellyfin-status" class="jellyfin-status">
+            <span class="jellyfin-dot"></span>
+            <span id="jellyfin-status-text">Recently Played</span>
+          </span>
+        </div>
+        <div class="jellyfin-body">
+          <div id="jellyfin-poster" class="jellyfin-poster" aria-hidden="true">▶</div>
+          <div class="jellyfin-info">
+            <p id="jellyfin-title" class="jellyfin-title"></p>
+            <p id="jellyfin-subtitle" class="jellyfin-subtitle"></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -560,6 +688,73 @@
         : null;
       setRetroMode(nextEnabled, nextBg);
     });
+
+    // HomeLab Jellyfin status (fed by jellyfin-sync.py -> live/jellyfin.json)
+    function renderJellyfin(data) {
+      if (!data || !data.title) return;
+
+      const card = document.getElementById('jellyfin-card');
+      const labelEl = document.getElementById('jellyfin-label');
+      const titleEl = document.getElementById('jellyfin-title');
+      const subtitleEl = document.getElementById('jellyfin-subtitle');
+      const statusEl = document.getElementById('jellyfin-status');
+      const statusTextEl = document.getElementById('jellyfin-status-text');
+      const posterBox = document.getElementById('jellyfin-poster');
+
+      const kindLabels = {
+        Episode: 'Series / Anime',
+        Movie: 'Movie',
+        Audio: 'Music'
+      };
+      const kindIcons = {
+        Episode: '📺',
+        Movie: '🎬',
+        Audio: '♫'
+      };
+
+      const kindText = kindLabels[data.kind] || '';
+      labelEl.textContent = kindText ? `// HomeLab · Jellyfin (${kindText})` : '// HomeLab · Jellyfin';
+      titleEl.textContent = data.title;
+      subtitleEl.textContent = data.subtitle || '';
+
+      statusEl.classList.toggle('live', Boolean(data.isPlaying));
+      statusTextEl.textContent = data.isPlaying ? 'Now Streaming' : 'Recently Played';
+
+      const hasSafePoster = /^live\/[a-zA-Z0-9._-]+(\?v=[a-zA-Z0-9_-]+)?$/.test(data.poster || '');
+      if (hasSafePoster) {
+        const img = document.createElement('img');
+        img.id = 'jellyfin-poster';
+        img.className = 'jellyfin-poster';
+        img.src = data.poster;
+        img.alt = `${data.title} poster`;
+        posterBox.replaceWith(img);
+      } else {
+        const fallback = posterBox.tagName === 'IMG' ? document.createElement('div') : posterBox;
+        fallback.id = 'jellyfin-poster';
+        fallback.className = 'jellyfin-poster';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = kindIcons[data.kind] || '▶';
+        if (posterBox.tagName === 'IMG') {
+          posterBox.replaceWith(fallback);
+        }
+      }
+
+      card.hidden = false;
+    }
+
+    async function loadJellyfinStatus() {
+      try {
+        const res = await fetch('live/jellyfin.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        renderJellyfin(data);
+      } catch (err) {
+        // Card stays hidden when live/jellyfin.json is not present
+      }
+    }
+
+    loadJellyfinStatus();
+    setInterval(loadJellyfinStatus, 60000);
   </script>
 </body>
 </html>

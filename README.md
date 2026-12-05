@@ -32,7 +32,8 @@ For infrastructure setup details, see the [Homelab configuration repository](htt
 - `site/index.html` — Static portfolio page
 - `nginx.conf` — Nginx configuration with gzip, security headers, static asset caching, and `/health` endpoint
 - `Dockerfile` — Lightweight `nginx:1.27-alpine` container image
-- `docker-compose.yml` — Service definition on port `80` with healthcheck
-- `.env.example` — Template for `HTTP_PORT` and `PORTFOLIO_IMAGE`
+- `docker-compose.yml` — Service definition on port `80` with healthcheck and read-only `./live` volume mount
+- `.env.example` — Template for `HTTP_PORT`, `PORTFOLIO_IMAGE`, and optional Jellyfin sync variables (`JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER`)
 - `.github/workflows/deploy.yml` — GitHub Actions workflow to build & push multi-arch images to GHCR (`ghcr.io/<owner>/<repo>:web-latest`)
-- `update.sh` — Pull-based updater invoked every 2 minutes by `portfolio-web-updater.timer` when `PORTFOLIO_IMAGE` is set to a remote image in `.env`
+- `update.sh` — Pull-based updater invoked every 2 minutes by `portfolio-web-updater.timer` when `PORTFOLIO_IMAGE` is set to a remote image in `.env` (also triggers `jellyfin-sync.py` when configured)
+- `jellyfin-sync.py` — Zero-dependency Python script that polls Jellyfin internally and writes sanitized playback status (`live/jellyfin.json` + `live/poster.jpg`) without exposing API tokens to browsers

@@ -10,6 +10,11 @@ if [ -f .env ]; then
   set +a
 fi
 
+if [ -n "${JELLYFIN_URL:-}" ] && [ -n "${JELLYFIN_API_KEY:-}" ] && command -v python3 >/dev/null 2>&1; then
+  mkdir -p live
+  python3 jellyfin-sync.py || echo "$(date -Is) Warning: jellyfin-sync.py failed" >&2
+fi
+
 IMAGE="${PORTFOLIO_IMAGE:-portfolio-web:local}"
 
 # Only auto-pull when configured with a remote registry image (e.g. ghcr.io/...)
